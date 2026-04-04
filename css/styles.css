@@ -185,6 +185,9 @@ img {
   background-color: #2e2f42;
   background-image:
     linear-gradient(to bottom, rgba(46, 47, 66, 0.7)), url("../images/hero.jpg");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
   max-width: 1440px;
   margin: 0 auto;
   text-align: center;
@@ -216,6 +219,7 @@ img {
   line-height: 1.5;
   letter-spacing: 0.04em;
   color: #fff;
+  box-shadow: 0 4px 4px 0 rgba(0, 0, 0, 0.15);
   background-color: #4d5ae5;
   border: none;
 }
@@ -230,6 +234,7 @@ img {
 .hero-button:hover,
 .hero-button:focus {
   background-color: #404bbf;
+  transition: opacity 250ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 /*------------ features ------------*/
@@ -361,6 +366,7 @@ img {
   justify-content: center;
   background-color: #4d5ae5;
   position: relative;
+  transition: background-color 250ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .social-icons a:hover,
@@ -406,6 +412,7 @@ img {
 .portfolio-item {
   width: calc((100% - 48px) / 3);
   max-width: 360px;
+  transition: box-shadow 250ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .portfolio-item:hover {
@@ -418,7 +425,7 @@ img {
 
 .item-cards {
   position: relative;
-  width: 360px;
+  overflow: hidden;
 }
 
 .item-cards img {
@@ -427,39 +434,31 @@ img {
 }
 
 .overlay {
-  position: relative;
+  position: absolute;
   top: 0;
   left: 0;
+
   width: 100%;
   height: 100%;
-  background: rgba(0, 0, 0, 0.5);
-  opacity: 0;
+
+  background-color: #4d5ae5;
+  transform: translateY(100%);
   transition: opacity 250ms cubic-bezier(0.4, 0, 0.2, 1);
   display: flex;
   align-items: center;
-  justify-content: center;
 }
 
-.item-cards:hover .overlay {
+.portfolio-item:hover .overlay {
   transform: translateY(0);
-  opacity: 1;
-  background-color: #4d5ae5;
 }
 
-.text {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
+.image-text {
+  font-family: "Roboto", sans-serif;
+  padding: 40px 32px;
   font-size: 16px;
   line-height: 1.5;
   letter-spacing: 0.02em;
   color: #f4f4fd;
-  background-color: #4d5ae5;
-  opasity: 0;
-  transition:
-    transform 250ms cubic-bezier(0.4, 0, 0.2, 1),
-    opacity 250ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .portfolio-name {
@@ -491,17 +490,17 @@ img {
 .footer-container {
   padding: 100px 0;
   display: flex;
-  justify-content: center;
-  align-items: flex-start;
+  justify-content: flex-start;
+  align-items: baseline;
   gap: 120px;
 }
 
 .social-footers {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
   gap: 16px;
-  margin-left: 120px;
+  margin-left: 0;
 }
 
 .social-footers a {
@@ -515,7 +514,7 @@ img {
   justify-content: center;
   background-color: #4d5ae5;
   position: relative;
-  transition: color 250ms cubic-bezier(0.4, 0, 0.2, 1);
+  transition: background-color 250ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .social-footers a:hover,
@@ -524,8 +523,6 @@ img {
 }
 
 .icon-footers {
-  width: 16px;
-  height: 16px;
   fill: white;
 }
 
